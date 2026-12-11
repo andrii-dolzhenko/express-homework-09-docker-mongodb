@@ -3,19 +3,20 @@ import { connectToDatabase } from './config/database.mjs'
 import { startServer } from './config/serverLifecycle.mjs'
 
 const PORT = 3000
+const HOST = process.env.HOST || '127.0.0.1'
 
 const { server, shutdown } = await startServer({
   app,
   connect: connectToDatabase,
   port: PORT,
-  host: '127.0.0.1'
+  host: HOST
 }).catch(() => {
   console.error('[SERVER] Startup failed: check database connection and HTTP port')
   process.exit(1)
 })
 
-console.log('[DATABASE] MongoDB Atlas connected')
-console.log(`Server running at http://127.0.0.1:${PORT}`)
+console.log('[DATABASE] MongoDB connected')
+console.log(`Server listening on http://${HOST}:${PORT}`)
 console.log(`\nRoutes:
   GET                 /
   GET, POST           /users, /articles

@@ -1,5 +1,5 @@
 {
-  "name": "express-homework-08-mongodb-cursors-aggregation",
+  "name": "express-homework-09-docker-mongodb",
   "version": "1.0.0",
   "main": "src/server.mjs",
   "license": "UNLICENSED",

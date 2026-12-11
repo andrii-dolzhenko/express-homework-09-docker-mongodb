@@ -7,7 +7,7 @@ const DATABASE_ROUTE = '/articles/database'
 const documents = [
   {
     _id: '6b0d826387a8b7abe8312f2e',
-    title: 'MongoDB Atlas test article',
+    title: 'MongoDB test article',
     description: 'Reading documents from a cloud database.',
     category: 'Database',
     author: 'Express Studio'
@@ -34,7 +34,7 @@ function mockDatabase(records = documents) {
   return { collection, find, toArray }
 }
 
-describe('HW06 MongoDB Atlas articles', () => {
+describe('HW06 MongoDB articles', () => {
   beforeEach(() => {
     mockDatabase()
   })
@@ -56,7 +56,7 @@ describe('HW06 MongoDB Atlas articles', () => {
 
     expect(response.headers['content-type']).toMatch(/^text\/html/)
     expect(response.text).toContain('<!DOCTYPE html>')
-    expect(response.text).toContain('Cloud article library')
+    expect(response.text).toContain('MongoDB article library')
   })
 
   test('renders all document fields and the document count', async () => {
@@ -167,7 +167,7 @@ describe('HW06 MongoDB Atlas articles', () => {
       'href="/articles/database" aria-current="page"'
     )
 
-    expect(response.text).toContain('MONGODB ATLAS')
+    expect(response.text).toContain('MONGODB')
   })
 
   test('renders the dark theme stored in the browser cookie', async () => {

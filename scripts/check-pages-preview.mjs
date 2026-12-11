@@ -4,7 +4,7 @@ import { resolve, join, extname } from 'node:path'
 import { JSDOM } from 'jsdom'
 
 const ROOT = resolve('.pages-dist')
-const BASE = (process.env.PAGES_BASE_PATH || '/express-homework-08-mongodb-cursors-aggregation').replace(/\/$/, '')
+const BASE = (process.env.PAGES_BASE_PATH || '/express-homework-09-docker-mongodb').replace(/\/$/, '')
 const ORIGIN = 'https://andrii-dolzhenko.github.io'
 const pages = []
 
@@ -114,7 +114,7 @@ async function main() {
     const element = databasePage.getElementById(id)
 
     if (!element) {
-      throw new Error('Missing HW08 preview element: ' + id)
+      throw new Error('Missing HW09 preview element: ' + id)
     }
 
     return element
@@ -229,7 +229,7 @@ async function main() {
     'db-cancel-stream'
   ]) {
     if (!requireElement(id).disabled) {
-      throw new Error('Enabled server-dependent HW08 control: ' + id)
+      throw new Error('Enabled server-dependent HW09 control: ' + id)
     }
   }
 
@@ -265,7 +265,7 @@ async function main() {
       const dashboard = dom.window.document
 
       if (dashboard.querySelector('.decoration-center')
-          ?.textContent.trim() !== 'E8') {
+          ?.textContent.trim() !== 'E9') {
         throw new Error('Incorrect hero branding: ' + page)
       }
 
@@ -273,12 +273,13 @@ async function main() {
         ?.textContent || ''
 
       for (const feature of [
+        'Docker Compose',
         'NDJSON Streaming',
         'Sort / Limit / Skip',
         'Aggregation Pipeline'
       ]) {
         if (!features.includes(feature)) {
-          throw new Error('Missing HW08 feature: ' + feature)
+          throw new Error('Missing HW09 feature: ' + feature)
         }
       }
     } finally {
@@ -364,7 +365,7 @@ async function main() {
   console.log('Verified fixture-derived analytics and category statistics.')
   console.log('Verified disabled cursor, pagination and aggregation controls.')
   console.log('Verified zero streaming counters and static HTTP inspector.')
-  console.log('Verified E8 hero branding and HW08 feature descriptions.')
+  console.log('Verified E9 hero branding and HW09 feature descriptions.')
   console.log('Verified light/dark switching without API calls or cookies.')
 
   const originalIcon = await readFile(resolve('src/public/favicon.ico'))

@@ -7,7 +7,7 @@ describe('HW05 local interactive demo', () => {
     const response = await request(app).get('/demo')
     expect(response.status).toBe(200)
     expect(response.headers['content-type']).toMatch(/^text\/html/)
-    expect(response.text).toContain('Cloud data, made visible.')
+    expect(response.text).toContain('Containerized data, made visible.')
     expect(response.text).toContain('data-theme="light"')
   })
 
@@ -77,11 +77,12 @@ describe('HW05 cross-page navigation', () => {
     expect(response.text).toContain('href="/demo/icon"')
   })
 
-  test('favicon preview has a back link and displays the real favicon', async () => {
+  test('favicon preview has a back link and displays the vector favicon and links to the ICO', async () => {
     const response = await request(app).get('/demo/icon')
     expect(response.status).toBe(200)
     expect(response.text).toContain('href="/demo"')
-    expect(response.text).toContain('src="/favicon.ico"')
+    expect(response.text).toContain('src="/assets/favicon.svg"')
+    expect(response.text).toContain('href="/favicon.ico"')
     expect(response.text).toContain('Back to interactive demo')
   })
 

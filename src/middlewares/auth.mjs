@@ -1,7 +1,7 @@
 // Навчальна перевірка заголовка Authorization (не production-аутентифікація).
 export function demoAuth(req, res, next) {
   const hasAuthorization = Boolean(req.get('Authorization'))
-  console.log(`[AUTH] ${hasAuthorization ? 'Authorization header provided' : 'WARN: Authorization header missing (demo mode)'}`)
+  console.log(`[AUTH] ${hasAuthorization ? 'Authorization header provided' : 'INFO: Optional Authorization header omitted (demo mode)'}`)
   next()
 }
 
