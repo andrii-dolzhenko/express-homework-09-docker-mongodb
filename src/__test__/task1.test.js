@@ -48,7 +48,7 @@ describe('Express REST API', () => {
       const response = await request(app).get('/')
 
       expect(response.status).toBe(200)
-      expect(response.text).toBe('Get root route')
+      expect(response.text).toBe('Welcome to Express Studio - Docker and MongoDB')
     })
   })
 

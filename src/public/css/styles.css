@@ -1,4 +1,4 @@
-/* Express Homework 08 — shared, responsive styling for PUG and EJS pages. */
+/* Express Homework 09 — shared, responsive styling for PUG and EJS pages. */
 :root {
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -551,7 +551,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* HW06: MongoDB Atlas document library. */
+/* MongoDB document library. */
 .database-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);

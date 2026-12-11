@@ -17,5 +17,16 @@ describe('HW04 static favicon', () => {
     expect(response.status).toBe(200)
     expect(response.headers['content-type']).toMatch(/^image\/(vnd\.microsoft\.icon|x-icon)/)
     expect(response.body.length).toBeGreaterThan(100)
+    expect(response.body.readUInt16LE(0)).toBe(0)
+    expect(response.body.readUInt16LE(2)).toBe(1)
+    const count = response.body.readUInt16LE(4)
+    const sizes = Array.from({ length: count }, (_, index) => {
+      const offset = 6 + index * 16
+      const width = response.body[offset] || 256
+      const height = response.body[offset + 1] || 256
+      expect(width).toBe(height)
+      return width
+    })
+    expect(sizes.sort((a, b) => a - b)).toEqual([16, 32, 48, 64, 128, 256])
   })
 })

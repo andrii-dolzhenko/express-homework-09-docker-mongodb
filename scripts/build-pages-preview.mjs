@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom'
 import { app } from '../src/app.mjs'
 
 const OUTPUT = resolve('.pages-dist')
-const BASE = (process.env.PAGES_BASE_PATH || '/express-homework-08-mongodb-cursors-aggregation').replace(/\/$/, '')
+const BASE = (process.env.PAGES_BASE_PATH || '/express-homework-09-docker-mongodb').replace(/\/$/, '')
 
 
 if (!/^\/[a-zA-Z0-9/_-]+$/.test(BASE)) {
@@ -17,8 +17,8 @@ if (!/^\/[a-zA-Z0-9/_-]+$/.test(BASE)) {
 const previewArticles = [
   {
     _id: '000000000000000000000001',
-    title: 'Getting Started with MongoDB Atlas',
-    description: 'Connecting a Node.js application to a cloud database.',
+    title: 'Getting Started with MongoDB',
+    description: 'Connecting Express to a MongoDB container.',
     category: 'Database',
     author: 'Express Studio'
   },
@@ -39,7 +39,7 @@ const previewArticles = [
 ]
 
 app.locals.database = {
-  databaseName: 'express_studio_hw08',
+  databaseName: 'express_studio_hw09',
   collection(name) {
     if (name !== 'articles') {
       throw new Error('Unexpected preview collection: ' + name)
@@ -129,7 +129,7 @@ function disableServerControls(document) {
   update('.demo-intro .eyebrow', 'STATIC PREVIEW · GITHUB PAGES')
   update('.demo-intro .lead',
     'Explore sample collection analytics, MongoDB cursor controls, pagination and document operations. Live database queries, authentication and sessions require the locally running Express application.')
-  update('#database-title', 'MongoDB Atlas preview')
+  update('#database-title', 'MongoDB preview')
   update('#database-title ~ .status-meta div:last-child dd', 'Static read-only preview')
   update('#database-title + p',
     'Sample documents and calculated collection statistics demonstrate the database workspace. Live cursor streaming, pagination, aggregation and CRUD require local Express.')
@@ -141,7 +141,7 @@ function disableServerControls(document) {
   update('#auth-state-label', 'Preview mode — not signed in')
   update('#auth-state-detail',
     'No authentication request is sent in this preview. Start Express locally to register, sign in, or verify your Passport session.')
-  update('#auth-response', 'Static preview: no live API response.\nRun yarn start locally to test GET /auth/me.')
+  update('#auth-response', 'Static preview: no live API response.\nRun docker compose up --build locally to test GET /auth/me.')
   update('#access-feedback', 'Authentication and protected routes require local Express.')
   update('#auth-feedback', 'Registration and sign-in are disabled on GitHub Pages.')
   update('#session-feedback', 'The visit counter requires an Express server.')
@@ -162,7 +162,7 @@ function disableServerControls(document) {
   if (authPanel) {
     const note = document.createElement('p')
     note.className = 'preview-disabled-note'
-    note.textContent = 'Live registration and login are available after running yarn start.'
+    note.textContent = 'Live registration and login are available after running docker compose up --build.'
     authPanel.append(note)
   }
 }
@@ -177,7 +177,7 @@ function previewBanner(document) {
   strong.textContent = 'Static preview'
   const span = document.createElement('span')
   span.textContent =
-    'These pages were rendered by Express during the build using sample data. Theme colors work in this browser. Live MongoDB cursors, pagination, aggregation, authentication, sessions and API changes require yarn start locally.'
+    'These pages were rendered by Express during the build using sample data. Theme colors work in this browser. Live MongoDB cursors, pagination, aggregation, authentication, sessions and API changes require docker compose up --build locally.'
   banner.append(strong, span)
   main.prepend(banner)
 }
@@ -291,7 +291,7 @@ function prepare(html, isDashboard = false) {
   const databaseOverview = document.querySelector('.database-overview')
   if (databaseOverview) {
     document.querySelector('.page-heading .eyebrow').textContent =
-      'MONGODB ATLAS · STATIC PREVIEW'
+      'MONGODB · STATIC PREVIEW'
     document.querySelector('.page-heading .lead').textContent =
       'Explore sample collection statistics, cursor controls and document cards. Live MongoDB queries require the local Express application.'
     document.querySelector('.database-status').textContent =
@@ -321,7 +321,7 @@ function prepare(html, isDashboard = false) {
       '#db-limit-hint': 'Live streaming supports 1–10,000 documents. Pagination supports 1–100 documents per page. These controls are disabled in the static preview.',
       '#db-query-title + .db-hint': 'Search and projection require local Express.',
       '#db-operation-title + .db-hint': 'Document operations are disabled in this static preview.',
-      '#db-operation-hint': 'Run yarn start locally to load and execute example requests.',
+      '#db-operation-hint': 'Run docker compose up --build locally to load and execute example requests.',
       '#db-request': 'Example: GET /articles/database/cursor?sort=_id&order=asc&limit=20',
       '#db-response': 'Static preview: no live API response.',
       '.db-inspector a.db-button': 'Reload sample documents',

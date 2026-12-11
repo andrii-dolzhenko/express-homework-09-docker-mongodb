@@ -15,7 +15,7 @@ function get(id) {
 
 beforeEach(async () => {
   app.locals.database = {
-    databaseName: 'express_studio_hw08',
+    databaseName: 'express_studio_hw09',
     collection: vi.fn().mockReturnValue({
       find: vi.fn().mockReturnValue({
         toArray: vi.fn().mockResolvedValue([])
@@ -37,20 +37,20 @@ afterEach(() => {
   delete app.locals.database
 })
 
-describe('HW08 workspace branding and structure', () => {
-  test('renders the HW08 page title', () => {
+describe('HW09 workspace branding and structure', () => {
+  test('renders the HW09 page title', () => {
     expect(document.title)
-      .toBe('MongoDB Atlas | Express Homework 08')
+      .toBe('MongoDB | Express Homework 09')
   })
 
-  test('renders the E8 brand mark', () => {
+  test('renders the E9 brand mark', () => {
     expect(document.querySelector('.brand-mark').textContent)
-      .toBe('E8')
+      .toBe('E9')
   })
 
-  test('renders the HW08 database name', () => {
+  test('renders the HW09 database name', () => {
     expect(document.querySelector('.database-meta').textContent)
-      .toContain('express_studio_hw08')
+      .toContain('express_studio_hw09')
   })
 
   test('provides a single main landmark and page heading', () => {
